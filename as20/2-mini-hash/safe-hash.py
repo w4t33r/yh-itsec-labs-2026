@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+# Skapar 10 slumpmässiga lösenord med 11 siffror och skriver bara ut MD5-hasharna
 
 import secrets
 import hashlib
