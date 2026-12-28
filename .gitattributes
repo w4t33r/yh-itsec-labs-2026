@@ -1,2 +1,3 @@
 # Bash-skript måste ha LF, annars fungerar de inte i Linux
 *.sh text eol=lf
+*.py text eol=lf
