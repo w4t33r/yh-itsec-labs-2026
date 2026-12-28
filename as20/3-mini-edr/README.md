@@ -52,11 +52,12 @@ powershell -ExecutionPolicy Bypass -File .\get-telemetry.ps1
 
 ## Bonus 1: VirusTotal
 
-Skapa ett gratis konto på VirusTotal och kopiera API-nyckeln. Spara den i en fil
-som heter `.env` i samma mapp som skriptet:
+Skapa ett gratis konto på VirusTotal och kopiera API-nyckeln. Gör sedan en kopia
+av `.env-example` som heter `.env`, och byt ut exempeltexten mot din nyckel:
 
-```
-VT_API_KEY=<din nyckel>
+```powershell
+Copy-Item .env-example .env
+notepad .env
 ```
 
 `.env` finns i `.gitignore` och laddas aldrig upp till GitHub. Miljövariabeln
