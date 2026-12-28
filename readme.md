@@ -11,23 +11,31 @@ Labs, assignments and study notes from the **IT- och cybersäkerhetsspecialist**
 
 ## Repository structure
 
-One folder per course, numbered in the order the courses were taken.
+One folder per course. Applied scripting (`as20`) is the only course published here so far.
 
 ```
-itsec-coursework/
-├── 01-networking/           # Cisco NetAcad, switch configuration, L2 attacks
-├── 02-security-governance/  # Swedish information security law and frameworks
-├── 03-applied-scripting/    # Individual security script
-└── ...
+yh-itsec-labs-2026/
+└── as20/                # Applied scripting
+    ├── 1-mini-linux/    # Exercise 0 and 1: system information script
+    └── 2-mini-hash/     # Exercise 2: MD5 cracking with Hashcat
 ```
+
+## Applied scripting exercises
+
+| Exercise | Scripts | What they do |
+|---|---|---|
+| [0 and 1: Linux recon](as20/1-mini-linux/) | `script.sh` | Collects information about a Linux system and possible weaknesses |
+| [2: MD5 hash cracker](as20/2-mini-hash/) | `safe-hash.py`, `crack-hash.sh` | Generates MD5 hashes and cracks them with a mask attack |
+| [2, bonus 1: SSM-PIN2](as20/2-mini-hash/ssm-pin2/) | `pincrack.py` | Recovers a six-digit PIN from a nested hash |
+| [2, bonus 2: yescrypt](as20/2-mini-hash/) | `crack-shadow.sh` | Dictionary attack on `/etc/shadow` hashes with John the Ripper |
 
 ## Courses
 
 | # | Course | Term | Topics | Status |
 |---|--------|------|--------|--------|
-| 01 | [Networking](01-networking/) | 1 | Cisco switch configuration, OSI layer 2 attacks and defenses (Cisco + Kali Linux) | In progress |
-| 02 | [Security governance & law](02-security-governance/) | 1 | Cybersäkerhetslagen, MSB / NCSC / FRA, the Swedish legislative process | In progress |
-| 03 | [Applied scripting](03-applied-scripting/) | 1 | Individual security script | In progress |
+| 01 | Networking | 1 | Cisco switch configuration, OSI layer 2 attacks and defenses (Cisco + Kali Linux) | In progress |
+| 02 | Security governance & law | 1 | Cybersäkerhetslagen, MSB / NCSC / FRA, the Swedish legislative process | In progress |
+| 03 | [Applied scripting](as20/) | 1 | Individual security script | In progress |
 | 04 | *TBA* | 2 | | Planned |
 
 Labs marked **(Team9)** were done as group work.
@@ -45,14 +53,3 @@ All offensive exercises in this repository were performed in an isolated lab env
 ## Author
 
 **v4n1ty** · vk.infosec@protonmail.com
-
-## 🏴 Pwned (Övning 2)
-
-Alla 10 MD5-hashar i `as20/2-mini-hash/my_passwords.txt` knäcktes med Hashcat och
-en mask-attack mot 11-siffriga numeriska lösenord. Recovered: 10/10 på
-drygt 27 minuter.
-
-![Pwned](as20/2-mini-hash/pwned.png)
-
-> All 10 password hashes cracked in under 30 minutes using a mask attack
-> (`?d` × 11) in Hashcat! Try harder next time. 🔓
