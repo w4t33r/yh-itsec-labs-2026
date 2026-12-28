@@ -1,1 +1,4 @@
 **/flag.txt
+
+# Utdatafiler kan innehålla känslig systeminformation
+*.txt
