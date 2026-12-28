@@ -13,12 +13,17 @@
 #
 # Kör bara skriptet på system som du äger eller har tillstånd att testa.
 #
+# Källa: två kontroller i avsnitt 6 bygger på LinPEAS (märkta med [LinPEAS])
+#   https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS
+#
 # Author:      w4t33r
 # Last Update: 2026-12-28
 
 # Vi använder inte "set -e": ett enskilt fel ska inte avbryta hela insamlingen.
 
 # En vanlig användare saknar ofta sbin i PATH, men t.ex. ifconfig ligger där.
+# Den ursprungliga sökvägen sparas, eftersom den kontrolleras i avsnitt 6.
+ORIG_PATH="$PATH"
 PATH="$PATH:/usr/local/sbin:/usr/sbin:/sbin"
 
 # Färger och clear används bara i en terminal (-t 1 = stdout är en terminal).
@@ -201,6 +206,35 @@ if [ -r /etc/crontab ]; then
     grep -v -e "^#" -e "^$" /etc/crontab
 else
     echo "/etc/crontab saknas eller kan inte läsas"
+fi
+
+info "Filer med capabilities [LinPEAS]"
+# Capabilities ger ett program en del av root-rättigheterna utan SUID.
+# T.ex. cap_setuid på python gör att en vanlig användare kan bli root.
+# Original (4_Capabilities.sh): getcap -r / 2>/dev/null | head -n 51
+# Ändrat: söker bara i programmappar, det går snabbare än hela /
+if finns getcap; then
+    capabilities=$(getcap -r /usr /bin /sbin /opt 2> /dev/null | sort -u)
+    echo "${capabilities:-Inga hittades}"
+else
+    echo "getcap finns inte på systemet"
+fi
+
+info "Osäkra mappar i PATH [LinPEAS]"
+# Kan en användare skriva till en mapp i PATH går det att lägga ett eget "ls" där
+# och vänta på att någon annan kör det (PATH hijacking).
+# Original (4_Path.sh): echo "$OLDPATH" | sed -E "s,$Wfolders|\./|\.:|:\.,...,g"
+# Ändrat: testar varje mapp med -w i stället för att färgmarkera texten
+if [ "$(id -u)" -eq 0 ]; then
+    echo "Hoppas över: root kan skriva överallt, kör som vanlig användare"
+else
+    osakra=$(echo "$ORIG_PATH" | tr ':' '\n' | while read -r mapp; do
+        case "$mapp" in
+            /*) [ -w "$mapp" ] && echo "Skrivbar: $mapp" ;;
+            *)  echo "Relativ sökväg: ${mapp:-(tom = aktuell mapp)}" ;;
+        esac
+    done)
+    echo "${osakra:-Inga hittades}"
 fi
 
 echo -e "\n${GREEN}[+] Insamlingen är klar${RESET}"
