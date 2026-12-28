@@ -52,11 +52,17 @@ powershell -ExecutionPolicy Bypass -File .\get-telemetry.ps1
 
 ## Bonus 1: VirusTotal
 
-Skapa ett gratis konto på VirusTotal och kopiera API-nyckeln. Den läses från en
-miljövariabel och ska aldrig sparas i koden eller på GitHub.
+Skapa ett gratis konto på VirusTotal och kopiera API-nyckeln. Spara den i en fil
+som heter `.env` i samma mapp som skriptet:
+
+```
+VT_API_KEY=<din nyckel>
+```
+
+`.env` finns i `.gitignore` och laddas aldrig upp till GitHub. Miljövariabeln
+`VT_API_KEY` fungerar också och används i första hand.
 
 ```powershell
-$env:VT_API_KEY = "<din nyckel>"
 python vt-lookup.py 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f
 ```
 

@@ -2,10 +2,13 @@
 """
 Slår upp en SHA-256-hash i VirusTotal (API v3).
 
-API-nyckeln läses från miljövariabeln VT_API_KEY och ska aldrig sparas i koden.
+API-nyckeln läses från miljövariabeln VT_API_KEY, eller från filen .env i samma
+mapp som skriptet. Den ska aldrig sparas i koden, och .env ska finnas i .gitignore.
 
-Användning (PowerShell):
-    $env:VT_API_KEY = "<din nyckel>"
+Innehåll i .env:
+    VT_API_KEY=<din nyckel>
+
+Användning:
     python vt-lookup.py <sha256>
 
 Gratiskonton får göra högst 4 anrop per minut och 500 per dygn.
@@ -20,6 +23,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 API_URL = "https://www.virustotal.com/api/v3/files/"
 
@@ -30,6 +34,22 @@ FELKODER = {
     404: "Hashen är okänd för VirusTotal (404). Det betyder inte att filen är säker.",
     429: "För många anrop (429). Vänta en minut och försök igen.",
 }
+
+
+def läs_api_nyckel():
+    """Hämtar API-nyckeln från miljövariabeln eller från .env bredvid skriptet."""
+    nyckel = os.environ.get("VT_API_KEY")
+    if nyckel:
+        return nyckel.strip()
+
+    env_fil = Path(__file__).resolve().parent / ".env"
+    if env_fil.is_file():
+        # utf-8-sig klarar även filer som Windows har sparat med BOM
+        for rad in env_fil.read_text(encoding="utf-8-sig").splitlines():
+            namn, _, värde = rad.partition("=")
+            if namn.strip() == "VT_API_KEY":
+                return värde.strip().strip("\"'")
+    return None
 
 
 def hämta_rapport(sha256, api_nyckel):
@@ -73,9 +93,9 @@ def main():
     if not re.fullmatch(r"[0-9a-f]{64}", sha256):
         sys.exit("[!] Ogiltig SHA-256: det ska vara 64 tecken, 0-9 och a-f.")
 
-    api_nyckel = os.environ.get("VT_API_KEY")
+    api_nyckel = läs_api_nyckel()
     if not api_nyckel:
-        sys.exit("[!] Miljövariabeln VT_API_KEY saknas.")
+        sys.exit("[!] VT_API_KEY saknas. Lägg den i .env eller i en miljövariabel.")
 
     try:
         rapport = hämta_rapport(sha256, api_nyckel)
