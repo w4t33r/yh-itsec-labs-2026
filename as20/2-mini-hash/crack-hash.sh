@@ -18,8 +18,7 @@ echo "=================="
 echo "[*] Startar hashcat ..."
 echo "=================="
 # Kör hashcat
-hashcat -m "$HASH_TYPE" -a "$ATTACK_MODE" "$HASH_FILE" "$MASK" -O -w 3
---force
+hashcat -m "$HASH_TYPE" -a "$ATTACK_MODE" "$HASH_FILE" "$MASK" -O -w 3 --force
 echo "[!] Knäckta lösenord (--show):"
 echo "=================="
 hashcat -m "$HASH_TYPE" "$HASH_FILE" --show --force
