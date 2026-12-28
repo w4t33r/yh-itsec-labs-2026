@@ -17,7 +17,8 @@ One folder per course. Applied scripting (`as20`) is the only course published h
 yh-itsec-labs-2026/
 └── as20/                # Applied scripting
     ├── 1-mini-linux/    # Exercise 0 and 1: system information script
-    └── 2-mini-hash/     # Exercise 2: MD5 cracking with Hashcat
+    ├── 2-mini-hash/     # Exercise 2: MD5 cracking with Hashcat
+    └── 3-mini-edr/      # Exercise 3: antivirus test on Windows
 ```
 
 ## Applied scripting exercises
@@ -28,6 +29,9 @@ yh-itsec-labs-2026/
 | [2: MD5 hash cracker](as20/2-mini-hash/) | `safe-hash.py`, `crack-hash.sh` | Generates MD5 hashes and cracks them with a mask attack |
 | [2, bonus 1: SSM-PIN2](as20/2-mini-hash/ssm-pin2/) | `pincrack.py` | Recovers a six-digit PIN from a nested hash |
 | [2, bonus 2: yescrypt](as20/2-mini-hash/) | `crack-shadow.sh` | Dictionary attack on `/etc/shadow` hashes with John the Ripper |
+| [3: AV/EDR test](as20/3-mini-edr/) | `av-test.py`, `get-telemetry.ps1` | Tests Windows Defender with the EICAR file and reads its log |
+| [3, bonus 1: VirusTotal](as20/3-mini-edr/) | `vt-lookup.py` | Looks up a SHA-256 hash with the VirusTotal API |
+| [3, bonus 2: CI pipeline](.github/workflows/malware-scan.yml) | `malware-scan.yml` | Scans every pull request with ClamAV |
 
 ## Courses
 
