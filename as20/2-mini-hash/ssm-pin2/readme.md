@@ -46,6 +46,6 @@ All calculations were performed locally. No automated requests were sent to the 
 
 ## Files
 
-- `crack-pin.py` — Python brute-force script.
+- `pincrack.py` — Python brute-force script.
 - `README.md` — Exercise documentation.
 
