@@ -48,11 +48,11 @@ All offensive exercises in this repository were performed in an isolated lab env
 
 ## 🏴 Pwned (Övning 2)
 
-Alla 10 MD5-hashar i `as20/code/passwords.txt` knäcktes med Hashcat och
+Alla 10 MD5-hashar i `as20/2-mini-hash/my_passwords.txt` knäcktes med Hashcat och
 en mask-attack mot 11-siffriga numeriska lösenord. Recovered: 10/10 på
 drygt 27 minuter.
 
-![Pwned](as20/code/pwned.png)
+![Pwned](as20/2-mini-hash/pwned.png)
 
 > All 10 password hashes cracked in under 30 minutes using a mask attack
 > (`?d` × 11) in Hashcat! Try harder next time. 🔓

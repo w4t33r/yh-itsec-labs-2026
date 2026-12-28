@@ -2,3 +2,6 @@
 
 # Utdatafiler kan innehålla känslig systeminformation
 *.txt
+
+# MD5-hasharna i Övning 2 ska lämnas in
+!as20/2-mini-hash/my_passwords.txt
