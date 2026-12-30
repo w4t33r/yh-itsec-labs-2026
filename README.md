@@ -48,7 +48,7 @@ Labs marked **(Team9)** were done as group work.
 
 Projects that grew out of the program but live in their own repositories:
 
-- *coming soon*
+- [ai-mini-linux](https://github.com/w4t33r/ai-mini-linux) — Linux recon script maintained with an AI-assisted workflow (Level 3: OpenCode, custom agents, and skills)
 
 ## Disclaimer
 
