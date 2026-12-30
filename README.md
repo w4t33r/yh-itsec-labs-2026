@@ -32,6 +32,7 @@ yh-itsec-labs-2026/
 | [3: AV/EDR test](as20/3-mini-edr/) | `av-test.py`, `get-telemetry.ps1` | Tests Windows Defender with the EICAR file and reads its log |
 | [3, bonus 1: VirusTotal](as20/3-mini-edr/) | `vt-lookup.py` | Looks up a SHA-256 hash with the VirusTotal API |
 | [3, bonus 2: CI pipeline](.github/workflows/malware-scan.yml) | `malware-scan.yml` | Scans every pull request with ClamAV |
+| [Level 3: AI dev environment](https://github.com/w4t33r/ai-mini-linux) | `script.sh`, `opencode.json`, `AGENTS.md` | Separate repo for Linux recon with OpenCode permissions, custom agent, skills, and ShellCheck CI |
 
 ## Courses
 
@@ -48,7 +49,7 @@ Labs marked **(Team9)** were done as group work.
 
 Projects that grew out of the program but live in their own repositories:
 
-- [ai-mini-linux](https://github.com/w4t33r/ai-mini-linux) — Linux recon script maintained with an AI-assisted workflow (Level 3: OpenCode, custom agents, and skills)
+- *coming soon*
 
 ## Disclaimer
 
